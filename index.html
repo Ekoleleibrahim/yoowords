@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOO Words</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <section>
+            <div class="score">score: </div>
+            <h1>YOO WORDS</h1>
+            <p>Vous devriez taper le chiffre que vous voyez apparaitre à l'écran correctement dans un champ de saisie.</p>
+
+            <div class="form">
+                <p>
+                    <input type="text" name="number" id="number">
+                </p>
+                <p>
+                    <button type="button">Valider</button>
+                </p>
+            </div>
+
+            <div class="case-mot"></div>
+        </section>
+    </main>
+
+    <!-- SCRIPTS -->
+    <script>
+        // GLOBALS VARIABLES
+        const input = document.querySelector("input");
+        const btn = document.querySelector("button");
+        const case_mot = document.querySelector(".case-mot");
+        let score = 0;
+        const divScore = document.querySelector(".score");
+        const spanScore = document.createElement("span");
+
+        // Input state when focused
+        function inputFocus() {
+            input.addEventListener("focus", function() {
+                input.style.border = "5px solid #bbb";
+            })
+        }
+
+        // Check what the player has entered the field
+        function verifyEnter(valueInput) {
+            // Generate random numbers from 0 to 100
+            case_mot.textContent = Math.ceil(Math.random() * 100);
+
+            btn.addEventListener("click", function() {
+
+                if (valueInput.value == "") {
+                    alert("Veillez remplir le champ vide!")
+                }
+                else if (valueInput.value == case_mot.textContent) {
+                    score++;
+                    alert("Félicitation! Le chiffre tapé est correct.");
+                    spanScore.innerText = score;
+                    case_mot.textContent = Math.ceil(Math.random() * 100);
+                    valueInput.value = "";
+                }
+                else{
+                    score;
+                    alert("Echec! Le chiffre tapé est incorrect.");
+                    valueInput.style.border = "5px solid red";
+                    spanScore.innerText = score;
+                }
+            })
+
+            divScore.append(spanScore);
+            document.body.append(divScore);
+        }
+
+
+        function myApp() {
+            // CALLS FUNCTIONS
+            verifyEnter(input);
+            inputFocus();
+        }
+
+        // MAIN APP
+        myApp();
+    </script>
+</body>
+</html>

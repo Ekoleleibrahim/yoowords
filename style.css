@@ -1,0 +1,75 @@
+ *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            background-color: #f1f1f1;
+            font-size: 16px;
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+        }
+        h1{
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: #2e2e2e;
+            text-align: center;
+        }
+        p{
+            font-size: 14px;
+            line-height: 1.4;
+            text-align: center;
+        }
+        section{
+            max-width: 700px;
+            width: 100%;
+            margin-inline: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 24px;
+            position: relative;
+        }
+        .form{
+            margin-top: 10px;
+        }
+        input{
+            width: 100%;
+            padding: 20px 10px;
+            border: 5px solid #bbb;
+            border-radius: 4px;
+            outline: none;
+            font-size: 20px;
+            text-align: center;
+            color: #2e2e2e;
+        }
+        button{
+            margin-block: 10px;
+            display: block;
+            width: 100%;
+            border: none;
+            outline: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .case-mot{
+            width: 100%;
+            background-color: white;
+            min-height: 150px;
+            box-shadow: 0 0 1px rgba(0, 0, 0, 0.2);
+            display: grid;
+            place-items: center;
+            font-size: 50px;
+        }
+        .score{
+            display: inline-block;
+            position: absolute;
+            right: 50px;
+            top: 40px;
+            background-color: white;
+            color: #2e2e2e;
+            padding: 5px;
+        }
